@@ -198,6 +198,7 @@ details.qa p{margin:0;padding:0 20px 18px;color:var(--sub)}
 .tbl{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0 22px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
 .tbl table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
 .tbl.fit table{min-width:0}
+.tbl table{overflow-wrap:normal}   /* 표 안은 단어 중간에서 끊지 않음(메일 주소는 wbr 태그로 @·점에서만) — 12/1 */
 .tbl th,.tbl td{border-bottom:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top;line-height:1.6}
 .tbl th+th,.tbl td+td{border-left:1px solid var(--line)}
 .tbl tr:last-child td{border-bottom:0}
@@ -344,6 +345,15 @@ footer mark.fill{font-size:12.5px}
  .doc h3{font-size:16.5px}
  .tbl{margin-left:-20px;margin-right:-20px;width:auto;border-radius:0;border-left:0;border-right:0}
  .tbl.fit{margin-left:0;margin-right:0;border-radius:12px;border:1px solid var(--line)}
+ .tbl:not(.fit):not(.cards)::before{content:"옆으로 밀어서 보세요 →";display:block;position:sticky;left:0;width:max-content;padding:9px 20px 0;font-size:12.5px;line-height:1.4;color:var(--sub)}
+ .tbl.cards{overflow:visible;margin-left:0;margin-right:0;border:0;border-radius:0;background:none}
+ .tbl.cards table,.tbl.cards tbody,.tbl.cards tr,.tbl.cards td{display:block;width:auto;min-width:0}
+ .tbl.cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .tbl.cards tr{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:12px;overflow:hidden}
+ .tbl.cards tr:last-child{margin-bottom:0}
+ .tbl.cards td,.tbl.cards td+td,.tbl.cards tr:last-child td{border-left:0;border-bottom:1px solid var(--line);padding:10px 16px}
+ .tbl.cards tr td:last-child{border-bottom:0}
+ .tbl.cards td::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-bottom:2px}
  .box{padding:20px 18px}
  .mail{font-size:19px}
  footer{padding:52px 0 40px}
@@ -379,13 +389,12 @@ footer mark.fill{font-size:12.5px}
 <li>이용자가 대화 중 스스로 그런 내용을 적은 경우, 그 내용은 <b>그 대화의 답변을 만들고 대화를 이어 가는 데에만</b> 쓰입니다. 광고·판매·AI 학습·통계 꼬리표에 쓰지 않습니다.</li>
 <li>운영자는 평소에 대화 내용을 열어 보지 않습니다. 이용자가 직접 신고했거나 법령이 요구하는 경우에만 확인하고, 확인 기록을 남깁니다.</li>
 <li>대화 기록은 앱 안에서 언제든 지울 수 있습니다.</li>
-<li>2026-11-11 사장님 결정: 별도 동의 화면 없이 '범용 대화형 AI' 방식(계약 근거 + 입력 자제 안내, 처리방침 작성지침 2026.4 AI 부록 · 문서/41)으로 출시. 전제: 민감정보를 묻는 선택지·상품을 만들지 않는다. 규제 당국이 '민감정보가 필수로 따라오는 서비스'로 보면 법 제23조 동의가 필요하므로, 그때는 문서/22 04의 2절 카드를 켠다(준비해 둠).</li>
 </ul>
 <h3 id="s5">4. 만 14세 미만</h3>
 <p>만 14세 미만의 개인정보는 받지 않습니다. 생년월일로 만 14세 미만이 확인되면 이용을 막고 입력한 정보를 바로 지웁니다.</p>
 <h2 id="s6">제2조 개인정보를 인공지능에 보내는 방식 (국외 이전)</h2>
 <p>인물의 답을 만들고 대화 주제를 분류하기 위해, 아래 정보가 해외 회사의 서버로 전송되거나 해외 회사가 운영하는 서버에 보관됩니다. 운영자는 이를 다음과 같이 알립니다. (법 제28조의8 제1항 제3호 가목 — 이용자와의 계약 이행에 필요한 처리위탁·보관으로서 이 방침에 공개)</p>
-<div class="tbl"><table><thead><tr><th>이전받는 자</th><th>국가</th><th>이전 항목</th><th>목적</th><th>시기·방법</th><th>보유 기간</th><th>연락처</th></tr></thead><tbody><tr><td><b>Anthropic, PBC</b></td><td>미국</td><td>대화 내용(이용자가 적은 민감정보가 있으면 포함), 명식 계산 결과, 부를 이름, 성별·나이대, 상대 명식(상대 추가 시)</td><td>인물 답변 생성, 대화 주제 자동 분류(통계용 꼬리표 — 제9조)</td><td>대화할 때마다, 그리고 대화가 끝난 뒤. 암호화 통신으로 전송</td><td>받은 날부터 30일 안에 자동 삭제. 다만 Anthropic의 이용 정책 위반으로 자동 탐지된 대화는 입력·출력 최대 2년, 분류 점수 최대 7년 보관</td><td>privacy@anthropic.com</td></tr><tr><td><b>Supabase Pte. Ltd.</b></td><td>싱가포르 법인 (저장: 대한민국 서울 리전. 운영·기술 지원 과정에서 국외에서 접근될 수 있음)</td><td>제1조의 정보 전부</td><td>서버·데이터베이스 운영</td><td>서비스 이용 시 상시</td><td>위탁 계약 종료 시까지</td><td>privacy@supabase.io</td></tr></tbody></table></div>
+<div class="tbl cards"><table><thead><tr><th>이전받는 자</th><th>국가</th><th>이전 항목</th><th>목적</th><th>시기·방법</th><th>보유 기간</th><th>연락처</th></tr></thead><tbody><tr><td data-label="이전받는 자"><b>Anthropic, PBC</b></td><td data-label="국가">미국</td><td data-label="이전 항목">대화 내용(이용자가 적은 민감정보가 있으면 포함), 명식 계산 결과, 부를 이름, 성별·나이대, 상대 명식(상대 추가 시)</td><td data-label="목적">인물 답변 생성, 대화 주제 자동 분류(통계용 꼬리표 — 제9조)</td><td data-label="시기·방법">대화할 때마다, 그리고 대화가 끝난 뒤. 암호화 통신으로 전송</td><td data-label="보유 기간">받은 날부터 30일 안에 자동 삭제. 다만 Anthropic의 이용 정책 위반으로 자동 탐지된 대화는 입력·출력 최대 2년, 분류 점수 최대 7년 보관</td><td data-label="연락처">privacy@<wbr>anthropic<wbr>.com</td></tr><tr><td data-label="이전받는 자"><b>Supabase Pte. Ltd.</b></td><td data-label="국가">싱가포르 법인 (저장: 대한민국 서울 리전. 운영·기술 지원 과정에서 국외에서 접근될 수 있음)</td><td data-label="이전 항목">제1조의 정보 전부</td><td data-label="목적">서버·데이터베이스 운영</td><td data-label="시기·방법">서비스 이용 시 상시</td><td data-label="보유 기간">위탁 계약 종료 시까지</td><td data-label="연락처">privacy@<wbr>supabase<wbr>.io</td></tr></tbody></table></div>
 <ul>
 <li>Anthropic은 API로 받은 이용자 대화를 <b>인공지능 학습에 쓰지 않습니다</b>(상업 이용 약관). 운영자도 학습에 쓰지 않습니다.</li>
 <li>이름은 실명 대신 별명을 써도 서비스에 지장이 없습니다. 운영자는 전송할 때 <b>생년월일 원문 대신 계산된 명식</b>을 보내는 것을 원칙으로 합니다.</li>
@@ -461,7 +470,7 @@ footer mark.fill{font-size:12.5px}
 <li>물리: 클라우드 사업자의 데이터센터 보안에 따름</li>
 </ul>
 <h2 id="s16">제11조 개인정보 보호책임자</h2>
-<div class="tbl"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>보호책임자</td><td>김성 (대표)</td></tr><tr><td>연락처</td><td>hello@seochon3.com, 010-8453-2271</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>보호책임자</td><td>김성 (대표)</td></tr><tr><td>연락처</td><td>hello@<wbr>seochon3<wbr>.com, 010-8453-2271</td></tr></tbody></table></div>
 <p>개인정보 침해에 대한 신고·상담은 아래 기관에도 할 수 있습니다.</p>
 <ul>
 <li>개인정보침해신고센터 (국번 없이) 118 · privacy.kisa.or.kr</li>

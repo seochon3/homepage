@@ -198,6 +198,7 @@ details.qa p{margin:0;padding:0 20px 18px;color:var(--sub)}
 .tbl{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0 22px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
 .tbl table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
 .tbl.fit table{min-width:0}
+.tbl table{overflow-wrap:normal}   /* 표 안은 단어 중간에서 끊지 않음(메일 주소는 wbr 태그로 @·점에서만) — 12/1 */
 .tbl th,.tbl td{border-bottom:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top;line-height:1.6}
 .tbl th+th,.tbl td+td{border-left:1px solid var(--line)}
 .tbl tr:last-child td{border-bottom:0}
@@ -344,6 +345,15 @@ footer mark.fill{font-size:12.5px}
  .doc h3{font-size:16.5px}
  .tbl{margin-left:-20px;margin-right:-20px;width:auto;border-radius:0;border-left:0;border-right:0}
  .tbl.fit{margin-left:0;margin-right:0;border-radius:12px;border:1px solid var(--line)}
+ .tbl:not(.fit):not(.cards)::before{content:"옆으로 밀어서 보세요 →";display:block;position:sticky;left:0;width:max-content;padding:9px 20px 0;font-size:12.5px;line-height:1.4;color:var(--sub)}
+ .tbl.cards{overflow:visible;margin-left:0;margin-right:0;border:0;border-radius:0;background:none}
+ .tbl.cards table,.tbl.cards tbody,.tbl.cards tr,.tbl.cards td{display:block;width:auto;min-width:0}
+ .tbl.cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .tbl.cards tr{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:12px;overflow:hidden}
+ .tbl.cards tr:last-child{margin-bottom:0}
+ .tbl.cards td,.tbl.cards td+td,.tbl.cards tr:last-child td{border-left:0;border-bottom:1px solid var(--line);padding:10px 16px}
+ .tbl.cards tr td:last-child{border-bottom:0}
+ .tbl.cards td::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-bottom:2px}
  .box{padding:20px 18px}
  .mail{font-size:19px}
  footer{padding:52px 0 40px}
